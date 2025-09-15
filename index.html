@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions in Programming JavaScript. Good Bones </title>
+</head>
+<body>
+
+    <p class = "paint">Paint: $0.00</p> <!--paint class displays Paint: $0.00 upon start-->
+    <p class = "floor">Floor: $0.00</p> <!--These 4 classes are what you see at start-->
+    <p class = "furniture">Furniture: $0.00</p>
+    <p class = "total">Total: $0.00</p>
+
+    <script>  
+        let totalCost = 0; //Declare variable
+
+        const updateTotal = cost => { //Arrow function. Also .total goes to total class above
+            document.querySelector(".total").textContent = `Total: $${cost.toFixed(2)}`; //cost passed to updateTotal, cost fixed to 2 decimal places
+        }
+
+    function addPaint(total, callback){ //Function Declaration
+        let cost = parseFloat(prompt("Enter paint cost: ")); //Prompts user to enter amount
+        if (cost > 200) cost = 200; //Limits to 200
+        if (cost > 100) cost *= 1.1; //Add 10%
+        document.querySelector(".paint").textContent = `Paint: $${cost.toFixed(2)}`; //Updates paint class
+
+        let newTotal = total + cost; //Declare variable
+        callback(newTotal); //Callback used for parameters and update the total
+        return newTotal; //Updates the total cost
+    }
+
+    const addFloor = function(total, callback){ //Function Expression
+        let cost = parseFloat(prompt("Enter floor coverings cost: "));
+        if (cost > 2000) cost = 2000; //Limits to 2000
+        if (cost < 500) cost *= 0.85; //Removes 15%
+        document.querySelector(".floor").textContent = `Floor: $${cost.toFixed(2)}`; //Updates floor class
+
+        let newTotal = total + cost;
+        callback (newTotal);
+        return newTotal;
+    }
+
+    const addFurniture = (total, callback) => { //Arrow function
+        let cost = parseFloat(prompt("Enter furniture cost: "));
+        if (cost > 2000) cost = 2000; //Limits to 2000
+        if (cost < 500) cost *= 0.9; //Take 10% off
+        document.querySelector(".furniture").textContent = `Furniture: $${cost.toFixed(2)}`; //Updates furniture class
+
+        let newTotal = total + cost;
+        callback(newTotal);
+        return newTotal;
+    }
+
+    function start(){ //Function that resets totals for each time you run the program
+        totalCost = 0;
+        totalCost = addPaint(totalCost, updateTotal);
+        totalCost = addFloor(totalCost, updateTotal);
+        totalCost = addFurniture(totalCost, updateTotal);
+    }
+
+    start(); //Calls function
+    </script>
+</body>
+</html>
